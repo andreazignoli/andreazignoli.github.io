@@ -23,6 +23,7 @@
 \titleformat{\section}{\normalsize\bfseries\uppercase}{}{0em}{}[\vspace{-4pt}\rule{\linewidth}{0.6pt}\vspace{2pt}]
 \titlespacing{\section}{0pt}{10pt}{4pt}
 
+\usepackage{needspace}
 \usepackage{enumitem}
 \setlist[itemize]{itemsep=2pt, topsep=3pt, partopsep=0pt, leftmargin=1.4em}
 \setlist[enumerate]{itemsep=2pt, topsep=3pt, partopsep=0pt, leftmargin=1.6em}
@@ -37,7 +38,7 @@
 
 % ── helper: right-aligned date on same line as role ──────────────────────────
 \newcommand{\entry}[3]{%          {Date}{Role/Title}{Institution}
-  \textbf{#2}\hfill\textit{\small#1}\\[1pt]
+  \needspace{3\baselineskip}\textbf{#2}\hfill\textit{\small#1}\\[1pt]
   \small#3\par\vspace{5pt}%
 }
 \newcommand{\pub}[3]{%            {Authors}{Title}{Venue, Year}
@@ -88,15 +89,15 @@
 \entry{Apr 2020 – present}{Applied Research Scientist / Product Expert — Athletica Inc.}{AI-driven endurance training platform. Lead the back-end team (training-data processing and analysis); develop mathematical models of human performance used by the platform; peer-reviewed publications from platform work.}
 \entry{Apr 2021 – Mar 2024}{Data Scientist (full-time) — Supersapiens}{Continuous glucose monitoring for athletes: signal processing, time-series analysis, anomaly detection, pattern recognition; peer-reviewed studies on glucose dynamics in athletes.}
 \entry{Dec 2024 – present}{AI Consultant — Tyme Wear}{Wearable health tech: deep-learning models for physiological signal processing.}
-\entry{Jan 2025 – present}{AI Consultant — Enhance-d}{Sports nutrition platform: LLM pipelines and agentic AI for personalised nutrition.}
+\entry{Jan 2025 – Jun 2025}{AI Consultant — Enhance-d}{T1D training and CGM platform: LLM pipelines, agentic AI frameworks, back-end systems.}
 
 %% ── ACADEMIC ────────────────────────────────────────────────────────────────
 \section{Academic Experience}
 
 \entry{Dec 2021 – present}{Associate Editor — Sports Engineering (Springer)}{Manuscript handling; partnerships with sport-tech companies and governing bodies.}
 \entry{Dec 2021 – present}{Research Fellow \& Teaching Fellow — University of Trento}{Mathematical models for sport technology (Dept.\ Industrial Engineering); MSc module on modelling in sport, Exercise Science and Human Movement (CIBIO).}
-\entry{Nov 2017 – Dec 2021}{Postdoctoral Researcher — University of Trento}{First-principles and data-driven models for sport technology; set up the Deep Learning Lab at the ProM Facility.}
-\entry{2015 – 2022}{Visiting Researcher}{Univ.\ of Queensland, AU (2022) · Univ.\ of Southern Denmark, DK (2021--22) · KAST, JP (2016--17) · Univ.\ of Calgary, CA (2015).}
+\entry{Nov 2016 – Dec 2021}{Postdoctoral Researcher — Univ.\ of Trento; Yokohama National Univ., JP (2016--17)}{Sport technology models; set up the Deep Learning Lab at ProM, Trento; rehabilitation robotics (Japan).}
+\entry{2015 – 2022}{Visiting Researcher}{Univ.\ of Queensland, AU (2022) · Univ.\ of Southern Denmark, DK (2021--22) · Univ.\ of Calgary, CA (2015).}
 
 %% ── EDUCATION ───────────────────────────────────────────────────────────────
 \section{Education}
@@ -106,21 +107,22 @@
 
 %% ── PUBLICATIONS ────────────────────────────────────────────────────────────
 \section{Selected Publications (of 40+ peer-reviewed journal papers)}
-% TAILOR: pick ~8 papers closest to the role. Use the exact published titles.
+% TAILOR: pick ~8 papers closest to the role. Use the exact published titles (full list with
+% checked titles in compact.tex, e.g. EJSS 2026 MMP ratios, Routledge Handbook of Cycling Science 2026).
 
 \pub{D. Keir, \textbf{A. Zignoli}, F.M. Maturana, D. Iannetta, J.M. Murias}{AI-driven analysis of cardiopulmonary exercise tests to identify gas exchange and ventilatory thresholds}{Sports Medicine, 2026}
 
 \pub{\textbf{A. Zignoli}, P. Whitehurst}{Real-time assessment of exercising maximal mean power and speed in endurance sports: a Garmin Connect IQ App}{Sports Engineering (Technical Note), 2025}
 
-\pub{\textbf{A. Zignoli}, B. Martinez-Gonzalez, K. Skroce, D.J. Lipman, H.C. Zisser, A. Giorgi}{Personalized nutrition and machine-learning: exploring the scope of continuous glucose monitoring in healthy individuals in uncontrolled settings}{Int J Sport Nutr Exerc Metab., 2024}
+\pub{\textbf{A. Zignoli}, B. Martinez-Gonzalez, K. Skroce \textit{et al}}{Minimum overnight interstitial glucose concentration in professional cyclists during two consecutive annual training camps: the limited impact of daily exercise energy expenditure}{IJSNEM, 2024}
 
 \pub{K. Skroce, \textbf{A. Zignoli}, F.Y. Fontana, F.M. Maturana, D. Lipman, A. Tryfonos, M.C. Riddell, H.C. Zisser}{Real world interstitial glucose profiles of a large cohort of physically active men and women}{Sensors, 2024}
 
-\pub{\textbf{A. Zignoli}, A. Godin, L. Mourot}{Indoor running temporal variability for different speeds, inclinations, and estimation strategies}{PLOS ONE, 2023}
+\pub{\textbf{A. Zignoli}, A. Godin, L. Mourot}{Indoor running temporal variability for different running speeds, treadmill inclinations, and three different estimation strategies}{PLOS ONE, 2023}
 
 \pub{\textbf{A. Zignoli}, A. Fornasiero, P. Rota, V. Muollo, L.A. Peyré-Tartaruga, D.A. Low \textit{et al}}{Oxynet: a collective intelligence that detects ventilatory thresholds in cardiopulmonary exercise tests}{European Journal of Sport Science, 2020}
 
-\pub{\textbf{A. Zignoli}, A. Fornasiero, F. Stella, B. Pellegrini, F. Schena, F. Biral, P.B. Laursen}{Expert-level classification of ventilatory thresholds from CPET data with recurrent neural networks}{European Journal of Sport Science, 2019}
+\pub{\textbf{A. Zignoli}, A. Fornasiero, F. Stella, B. Pellegrini, F. Schena, F. Biral, P.B. Laursen}{Expert-level classification of ventilatory thresholds from cardiopulmonary exercising test data with recurrent neural networks}{European Journal of Sport Science, 2019}
 
 \pub{G. Vernillo, A. Savoldelli, \textbf{A. Zignoli} \textit{et al}}{Energy cost and kinematics of level, uphill and downhill running: fatigue-induced changes after a mountain ultramarathon}{Journal of Sports Sciences, 2015}
 

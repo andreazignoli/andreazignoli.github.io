@@ -42,7 +42,7 @@ export function Background() {
                 (Springer) and peer reviewer for several top sports science journals.
               </p>
               <p className="text-foreground/60 text-sm leading-relaxed">
-                I also teach: an open course on{' '}
+                I taught at the Universities of Verona and Trento until 2025. My open course on{' '}
                 <a
                   href="https://tiscourse.vercel.app/"
                   target="_blank"

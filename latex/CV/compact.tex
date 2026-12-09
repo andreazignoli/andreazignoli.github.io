@@ -1,5 +1,9 @@
-% compact.tex — Andrea Zignoli — Short CV
-% Compile with: lualatex compact.tex
+% compact.tex — Andrea Zignoli — Extended CV (public version, downloadable from andreazignoli.com/cv)
+% Compile with: lualatex compact.tex   (then: cp compact.pdf andrea_zignoli_compact_CV.pdf)
+% Publish:      cp andrea_zignoli_compact_CV.pdf ../../public/images/Andrea_CV.pdf
+% Do not add \usepackage[T1]{fontenc}: it overrides fontspec and the Ubuntu font falls back to Computer Modern.
+% Publication titles checked against OpenAlex/Crossref (Dec 2026). Keep dates in sync with
+% latex/resume/azignoli.tex and src/content/clients.ts / src/app/cv/page.tsx.
 \documentclass[10pt,a4paper]{article}
 
 \usepackage{geometry}
@@ -8,7 +12,6 @@
 \usepackage{fontspec}
 \setmainfont{Ubuntu}
 
-\usepackage[T1]{fontenc}
 \usepackage{microtype}
 \usepackage{parskip}
 \setlength{\parskip}{3pt}
@@ -20,12 +23,10 @@
 \titleformat{\section}{\normalsize\bfseries\uppercase}{}{0em}{}[\vspace{-4pt}\rule{\linewidth}{0.6pt}\vspace{2pt}]
 \titlespacing{\section}{0pt}{12pt}{6pt}
 
+\usepackage{needspace}
 \usepackage{enumitem}
 \setlist[itemize]{itemsep=2pt, topsep=3pt, partopsep=0pt, leftmargin=1.4em}
-\setlist[enumerate]{itemsep=2pt, topsep=3pt, partopsep=0pt, leftmargin=1.6em}
 
-\usepackage{array, booktabs, tabularx}
-\usepackage{multicol}
 \usepackage{tikz}
 \usepackage{xcolor}
 \definecolor{linkcolor}{HTML}{1a1a8c}
@@ -36,7 +37,7 @@
 
 % ── helper: right-aligned date on same line as role ──────────────────────────
 \newcommand{\entry}[3]{%          {Date}{Role/Title}{Institution}
-  \textbf{#2}\hfill\textit{\small#1}\\[1pt]
+  \needspace{3\baselineskip}\textbf{#2}\hfill\textit{\small#1}\\[1pt]
   \small#3\par\vspace{5pt}%
 }
 \newcommand{\pub}[3]{%            {Authors}{Title}{Venue, Year}
@@ -52,44 +53,45 @@
 \begin{center}
   \begin{tikzpicture}
     \clip (0,0) circle (1.1cm);
-    \node at (0,0) {\includegraphics[width=2.2cm]{profile_pic_1_1.png}};
+    \node at (0,0) {\includegraphics[width=2.2cm]{profile_pic_small.jpg}};
   \end{tikzpicture}\\[6pt]
-  {\LARGE\bfseries Andrea Zignoli}\\[4pt]
+  {\LARGE\bfseries Andrea Zignoli}\\[3pt]
+  {\large AI Sport Tech Consultant · Applied Research Scientist}\\[5pt]
   {\small
-    San Pietro In Cariano, Italy \quad|\quad
+    Verona, Italy \quad|\quad
     \href{mailto:andrea.zignoli@unitn.it}{andrea.zignoli@unitn.it} \quad|\quad
     \href{https://andreazignoli.com}{andreazignoli.com} \quad|\quad
-    \href{https://andreazignoli.github.io}{andreazignoli.github.io} \quad|\quad
     \href{https://linkedin.com/in/andrea-zignoli-8080a438}{LinkedIn} \quad|\quad
-    \href{https://github.com/andreazignoli}{GitHub}
+    \href{https://github.com/andreazignoli}{GitHub} \quad|\quad
+    \href{https://orcid.org/0000-0003-1315-5573}{ORCID}
   }
 \end{center}
 \vspace{4pt}
 
-{\small Applied research scientist with 10+ years of experience developing AI-driven solutions for health and sports performance analysis. Specializes in deep learning on physiological signals, rigorous statistical evaluation, and model robustness under real-world distributional shifts. M.Eng.\ (Mechatronics) and PhD (Movement Science). Associate Editor, Sports Engineering (Springer).}
+{\small AI sport tech consultant and applied research scientist with 10+ years of experience turning physiological and performance data into models and data products. M.Eng.\ in Mechatronics and PhD in Movement Science (modelling of cycling performance). Work spans deep learning on physiological signals (cardiopulmonary exercise tests, continuous glucose monitoring, power, GPS and IMU data), first-principles modelling and optimal control, and the back-end systems that run these models in production. Associate Editor, \textit{Sports Engineering} (Springer).}
 
 %% ── CURRENT POSITIONS ───────────────────────────────────────────────────────
 \section{Current Positions}
 
-\entry{Jan 2025 – present}{AI Consultant — Enhance-d}{Sports nutrition platform: agentic AI frameworks, LLM pipelines, and backend systems for personalized nutrition.}
-\entry{Dec 2024 – present}{AI Consultant — Tyme Wear}{Wearable health tech: deep learning models for physiological signal processing and backend solutions.}
-\entry{Apr 2020 – present}{Applied Research Scientist / Product Expert — Athletica Inc.}{Back-end lead: data processing \& analysis for a web-based endurance training platform.}
-\entry{Dec 2021 – present}{Teaching Fellow — CIBIO, University of Trento}{3-credit module on Modelling, MSc Exercise Science and Human Movement.}
-\entry{Apr 2022 – present}{Fellow Researcher — Dept.\ Industrial Engineering, University of Trento}{Mathematical models for sport technology applications.}
+\entry{Apr 2020 – present}{Applied Research Scientist / Product Expert — Athletica Inc.}{Web-based endurance training platform. Lead the back-end team for training-data processing and analysis; develop mathematical models of human performance used by the platform.}
+\entry{Dec 2024 – present}{AI Consultant — Tyme Wear}{Wearable tech: deep-learning models for physiological signal processing and back-end solutions.}
 \entry{Dec 2021 – present}{Associate Editor — Sports Engineering Journal (Springer)}{Manuscript handling; partnerships with sport-tech companies and governing bodies.}
+\entry{Apr 2022 – present}{Fellow Researcher — Dept.\ Industrial Engineering, University of Trento}{Mathematical models for sport technology applications.}
+\entry{Dec 2021 – present}{Teaching Fellow — CIBIO, University of Trento}{3-credit module on Modelling, MSc Exercise Science and Human Movement.}
 
 %% ── WORK \& RESEARCH EXPERIENCE ────────────────────────────────────────────
 \section{Work \& Research Experience}
 
-\entry{Apr 2021 – Mar 2024}{Full-time Data Scientist — Supersapiens}{CGM signal processing, time-series analysis, anomaly detection, pattern recognition.}
+\entry{Jan 2025 – Jun 2025}{AI Consultant — Enhance-d}{T1D training and CGM platform: agentic AI frameworks, LLM pipelines, and back-end systems.}
+\entry{Apr 2021 – Mar 2024}{Data Scientist (full-time) — Supersapiens}{Continuous glucose monitoring for athletes: signal processing, time-series analysis, anomaly detection, pattern recognition. Co-authored a series of peer-reviewed studies on glucose dynamics in athletes.}
 \entry{Apr 2022 – Nov 2022}{Visiting Researcher — University of Queensland, Brisbane, AU}{School of Human Movement and Nutrition Sciences. Ref: Jeff Coombes.}
 \entry{Oct 2021 – Apr 2022}{Visiting Researcher — University of Southern Denmark, Odense, DK}{Muscle Physiology and Biomechanics; Center for Active and Healthy Aging. Ref: Paolo Caserotti.}
-\entry{Dec 2020 – Dec 2021}{Postdoctoral Researcher — University of Trento}{First-principle and data-driven models for sport tech; TRL 3–4 prototypes. Ref: F.\ Biral.}
-\entry{Nov 2019 – Nov 2020}{Postdoctoral Researcher — University of Trento (DDL-Meccatronica)}{Setup of Deep Learning Lab at ProM Facility, Trento. Ref: P.\ Bosetti.}
+\entry{Dec 2020 – Dec 2021}{Postdoctoral Researcher — University of Trento}{First-principles and data-driven models for sport technology; TRL 3–4 prototypes. Ref: F.\ Biral.}
+\entry{Nov 2019 – Nov 2020}{Postdoctoral Researcher — University of Trento (DDL-Meccatronica)}{Set up the Deep Learning Lab at the ProM Facility, Trento. Ref: P.\ Bosetti.}
 \entry{Nov 2017 – Nov 2019}{Postdoctoral Researcher — University of Trento (\textit{De Motu})}{Kinematic modelling of the human knee; partners: ProM, CeRiSM, MUSE. Ref: F.\ Biral.}
-\entry{Nov 2016 – May 2017}{Visiting Researcher — KAST, Kawasaki, JP}{Haptic robots for medicine, rehabilitation and welfare. Ref: T.\ Shimono.}
-\entry{Jan 2013 – Dec 2015}{PhD Student — CeRiSM / University of Verona}{Bioenergetic \& biomechanical models of cycling; optimal control. Tutors: B.\ Pellegrini \& F.\ Biral.}
+\entry{Nov 2016 – May 2017}{Postdoctoral Researcher — Yokohama National University, JP}{Haptic robots for medicine, rehabilitation and welfare. Ref: T.\ Shimono.}
 \entry{Mar – Sept 2015}{Visiting PhD Student — Human Performance Lab, University of Calgary, CA}{Musculoskeletal modelling of the human lower limb. Ref: W.\ Herzog.}
+\entry{Jan 2013 – Dec 2015}{PhD Student — CeRiSM / University of Verona}{Bioenergetic and biomechanical models of cycling; optimal control. Tutors: B.\ Pellegrini \& F.\ Biral.}
 \entry{Sept 2010 – Mar 2011}{Visiting Master Student — University of Nottingham, UK}{Mathematical models of driver behaviour. Ref: A.A.\ Popov.}
 
 %% ── EDUCATION ───────────────────────────────────────────────────────────────
@@ -102,172 +104,198 @@
 %% ── SKILLS ──────────────────────────────────────────────────────────────────
 \section{Technical Skills}
 
-\begin{multicols}{2}
-\textbf{Languages:} Python (10+ yrs), Matlab, R, \LaTeX, C/C++\\
-\textbf{ML/DL:} scikit-learn, TensorFlow/Keras, LSTM, CNN, GAN; familiar with self-supervised learning \& parameter-efficient fine-tuning (LoRA)\\
-\textbf{LLM/Agents:} RAG pipelines, agentic frameworks, Claude Code\\
-\textbf{Signal processing:} EMG, CPET, GPS, IMU, CGM, power meters\\
-\textbf{Stats:} hypothesis testing, uncertainty quantification, ANOVA, RM-ANOVA, multi-linear models, PCA, longitudinal analysis\\
-\textbf{Backend/DevOps:} FastAPI, Flask, Docker, AWS Lambda, Heroku\\
-\textbf{Optimal control:} GPOPS-II, PINS, first-principles modelling
-\end{multicols}
+{\small
+\textbf{Programming:} Python (10+ yrs), R, Matlab, C/C++, LaTeX.\\
+\textbf{Machine learning:} scikit-learn, TensorFlow/Keras; LSTM/RNN, CNN, GAN; random forest, PCA, cluster analysis; familiar with self-supervised learning \& parameter-efficient fine-tuning (LoRA).\\
+\textbf{LLM \& agents:} RAG pipelines, agentic frameworks, Claude Code.\\
+\textbf{Statistics:} hypothesis testing, uncertainty quantification, ANOVA, RM-ANOVA, multi-linear models, longitudinal analysis.\\
+\textbf{Back end \& deployment:} FastAPI, Flask, Docker, AWS Lambda, Heroku.\\
+\textbf{Signal processing:} power meters and pedal forces, GPS, IMU, cardiopulmonary exercise tests, EMG, continuous glucose monitoring, motion capture.\\
+\textbf{Lab \& field measurement:} SRM power meter, Lode ergometer with pedal-force measurement, DELSYS EMG, Qualisys/Vicon motion capture; familiar with Quark and K4/K5 metabolic systems.\\
+\textbf{Modelling \& optimal control:} first-principles models of performance; GPOPS-II, PINS.
+}
+
+\section{Languages}
+
+{\small Italian (native) · English (professional working language)}
 
 %% ── FUNDINGS ────────────────────────────────────────────────────────────────
-\section{Funding \& Grants (selected)}
+\section{Funding \& Grants}
 
 \begin{itemize}
-  \item ANTA Award (ECSS) — \textit{DARDAR project}: stride-by-stride running kinematics in real-life conditions (w/ Univ.\ Franche Comté). €20{,}000.
-  \item ATHLETICA project: web-based training data platform. €9{,}600.
-  \item Selle Royal: testing protocol for high-level cycling shoes. €15{,}000.
+  \item ANTA Award (ECSS) — \textit{DARDAR project}: stride-by-stride running kinematics in real-life conditions (with Univ.\ Franche-Comté). €20{,}000.
+  \item Selle Royal — testing protocol for high-level cycling shoes. €15{,}000.
+  \item ATHLETICA project — web-based training data platform. €9{,}600.
   \item CARITRO DDL-Meccatronica post-doctoral fellowship (Deep Learning Lab, ProM). €35{,}000.
   \item CARITRO \textit{De Motu} post-doctoral fellowship (Dept.\ Industrial Engineering, Trento). €25{,}000.
-  \item Starting Grant Young Researchers 2018, Univ.\ Trento (w/ Prof.\ M.\ Pandy, Univ.\ Melbourne). €5{,}000.
-  \item International Cooperation Grant 2015 — \textit{Modeling the Lower Limb of Cyclist}, Calgary. €3{,}000.
+  \item Starting Grant Young Researchers 2018, Univ.\ Trento (with Prof.\ M.\ Pandy, Univ.\ Melbourne). €5{,}000.
+  \item International Cooperation Grant 2015 — \textit{Modeling the Lower Limb of Cyclist}, Univ.\ Calgary. €3{,}000.
   \item PhD scholarship, University of Verona (2013–2015). €60{,}000.
   \item Erasmus scholarship, Univ.\ Nottingham (2010–2011). €3{,}000.
 \end{itemize}
 
 %% ── PUBLICATIONS ────────────────────────────────────────────────────────────
-\section{Publications — Journal Papers (Leading Author, newest first)}
+\section{Journal Papers — First Author (newest first)}
 
-\pub{D. Keir, \textbf{A. Zignoli}, F.M. Maturana, D. Iannetta, J.M. Murias}{AI-driven analysis of cardiopulmonary exercise tests to identify gas exchange and ventilatory thresholds}{Sports Medicine, 2026}
+\pub{\textbf{A. Zignoli}, A. Giorgi, F. Kolodziej, B. Martinez-Gonzalez, P.D. Leo, P.B. Laursen}{Tracking performance limits using multi-timescale maximal mean power ratios}{European Journal of Sport Science, 2026}
 
 \pub{\textbf{A. Zignoli}}{Assessing trajectories and bike handling abilities in road cycling with global positioning system data}{Sensors, 2025}
 
 \pub{\textbf{A. Zignoli}, P. Whitehurst}{Real-time assessment of exercising maximal mean power and speed in endurance sports: a Garmin Connect IQ App}{Sports Engineering (Technical Note), 2025}
 
-\pub{\textbf{A. Zignoli}, B. Martinez-Gonzalez, K. Skroce, D.J. Lipman, H.C. Zisser, A. Giorgi}{Personalized nutrition and machine-learning: exploring the scope of continuous glucose monitoring in healthy individuals in uncontrolled settings}{Int J Sport Nutr Exerc Metab., 2024}
+\pub{\textbf{A. Zignoli}, B. Martinez-Gonzalez, K. Skroce, D.J. Lipman, H.C. Zisser, A. Giorgi}{Minimum overnight interstitial glucose concentration in professional cyclists during two consecutive annual training camps: the limited impact of daily exercise energy expenditure}{International Journal of Sport Nutrition and Exercise Metabolism, 2024}
 
-\pub{\textbf{A. Zignoli}, K. Skroce, D.J. Lipman, H.C. Zisser}{Personalized nutrition and machine-learning: exploring the scope of CGM in healthy individuals}{Biomedical Signal Processing and Control, 2023}
+\pub{\textbf{A. Zignoli}, K. Skroce, D.J. Lipman, H.C. Zisser}{Personalized nutrition and machine-learning: exploring the scope of continuous glucose monitoring in healthy individuals in uncontrolled settings}{Biomedical Signal Processing and Control, 2023}
 
-\pub{\textbf{A. Zignoli}, A. Godin, L. Mourot}{Indoor running temporal variability for different speeds, inclinations, and estimation strategies}{PLOS ONE, 2023}
+\pub{\textbf{A. Zignoli}, A. Godin, L. Mourot}{Indoor running temporal variability for different running speeds, treadmill inclinations, and three different estimation strategies}{PLOS ONE, 2023}
 
-\pub{\textbf{A. Zignoli}, F.Y. Fontana, K. Skroce, D.J. Lipman, F.M. Maturana, H.C. Zisser}{Association between pre-exercise food ingestion timing and reactive hypoglycemia}{European Journal of Sport Science, 2023}
+\pub{\textbf{A. Zignoli}, F.Y. Fontana, K. Skroce, D.J. Lipman, F.M. Maturana, H.C. Zisser}{Association between pre-exercise food ingestion timing and reactive hypoglycemia: insights from a large database of continuous glucose monitoring data}{European Journal of Sport Science, 2023}
 
-\pub{\textbf{A. Zignoli}, A. Fornasiero, F. Gilli, B. Pellegrini, F. Schena}{How the Oxynet web applications are used to crowdsource and interpret CPET data}{Biomedical Signal Processing and Control, 2023}
+\pub{\textbf{A. Zignoli}, A. Fornasiero, F. Gilli, B. Pellegrini, F. Schena}{How the Oxynet web applications are used to crowdsource and interpret cardiopulmonary exercising tests data}{Biomedical Signal Processing and Control, 2023}
 
-\pub{\textbf{A. Zignoli}}{Machine learning models for automatic detection of exercise thresholds in CPETs: from regression to generation to explanation}{Sensors, 2023}
+\pub{\textbf{A. Zignoli}}{Machine learning models for the automatic detection of exercise thresholds in cardiopulmonary exercising tests: from regression to generation to explanation}{Sensors, 2023}
 
-\pub{\textbf{A. Zignoli}, D. Fruet}{Insights in road cycling downhill performance using aerial drone footages and an `optimal' reference trajectory}{Sports Engineering (Technical Note), 2022}
+\pub{\textbf{A. Zignoli}, D. Fruet}{Insights in road cycling downhill performance using aerial drone footages and an ‘optimal’ reference trajectory}{Sports Engineering (Technical Note), 2022}
 
 \pub{\textbf{A. Zignoli}}{An intelligent curve warning system for road cycling races}{Sports Engineering (Technical Note), 2021}
 
-\pub{\textbf{A. Zignoli}, F. Biral, A. Fornasiero, D. Sanders, T. Van Erp, M. Mateo-March \textit{et al.}}{Assessment of bike handling during cycling individual time trials with a novel analytical technique}{European Journal of Sport Science, 2021}
+\pub{\textbf{A. Zignoli}, F. Biral, A. Fornasiero, D. Sanders, T. Van Erp, M. Mateo-March, F.Y. Fontana, P. Artuso, P. Menaspà, M. Quod, A. Giorgi, P.B. Laursen}{Assessment of bike handling during cycling individual time trials with a novel analytical technique adapted from motorcycle racing}{European Journal of Sport Science, 2021}
 
-\pub{\textbf{A. Zignoli}, A. Fornasiero, P. Rota, V. Muollo, L.A. Peyré-Tartaruga, D.A. Low \textit{et al.}}{Oxynet: a collective intelligence that detects ventilatory thresholds in cardiopulmonary exercise tests — crowdsourced across heterogeneous labs, devices, and operators to characterise model robustness under real-world distributional shifts}{European Journal of Sport Science, 2020}
+\pub{\textbf{A. Zignoli}, A. Fornasiero, P. Rota, V. Muollo, L.A. Peyré-Tartaruga, D.A. Low, F.Y. Fontana, D. Besson, M. Pühringer, S. Ring-Dimitriou, L. Mourot}{Oxynet: a collective intelligence that detects ventilatory thresholds in cardiopulmonary exercise tests}{European Journal of Sport Science, 2020}
 
-\pub{\textbf{A. Zignoli}}{Influence of corners and road conditions on cycling individual time trial performance and optimal pacing strategy}{Journal of Sports Engineering and Technology, 2020}
+\pub{\textbf{A. Zignoli}}{Influence of corners and road conditions on cycling individual time trial performance and ‘optimal’ pacing strategy: a simulation study}{Proc.\ IMechE Part P: Journal of Sports Engineering and Technology, 2020}
 
-\pub{\textbf{A. Zignoli}, A. Fornasiero, M. Ragni, B. Pellegrini, F. Schena, F. Biral, P.B. Laursen}{Estimating an individual's oxygen consumption during cycling with a recurrent neural network}{PLOS ONE, 2020}
+\pub{\textbf{A. Zignoli}, A. Fornasiero, M. Ragni, B. Pellegrini, F. Schena, F. Biral, P.B. Laursen}{Estimating an individual's oxygen uptake during cycling exercise with a recurrent neural network trained from easy-to-obtain inputs: a pilot study}{PLOS ONE, 2020}
 
-\pub{\textbf{A. Zignoli}, F. Biral}{A new optimal control framework to predict realistic pacing and cornering strategies during cycling individual time trials}{Sports Engineering, 2020}
+\pub{\textbf{A. Zignoli}, F. Biral}{Prediction of pacing and cornering strategies during cycling individual time trials with optimal control}{Sports Engineering, 2020}
 
-\pub{\textbf{A. Zignoli}, A. Fornasiero, E. Bertolazzi, B. Pellegrini, F. Schena, F. Biral, P.B. Laursen}{State-of-the-art concepts and future directions in modelling oxygen consumption and lactate concentration in cycling}{Sport Science for Health, 2019}
+\pub{\textbf{A. Zignoli}, A. Fornasiero, E. Bertolazzi, B. Pellegrini, F. Schena, F. Biral, P.B. Laursen}{State-of-the-art concepts and future directions in modelling oxygen consumption and lactate concentration in cycling exercise}{Sport Sciences for Health, 2019}
 
-\pub{\textbf{A. Zignoli}, A. Fornasiero, F. Stella, B. Pellegrini, F. Schena, F. Biral, P.B. Laursen}{Expert-level classification of ventilatory thresholds from CPET data with recurrent neural networks}{European Journal of Sport Science, 2019}
+\pub{\textbf{A. Zignoli}, A. Fornasiero, F. Stella, B. Pellegrini, F. Schena, F. Biral, P.B. Laursen}{Expert-level classification of ventilatory thresholds from cardiopulmonary exercising test data with recurrent neural networks}{European Journal of Sport Science, 2019}
 
-\pub{\textbf{A. Zignoli}, F. Biral, B. Pellegrini, A. Jinha, W. Herzog, F. Schena}{Optimal control solution to the predictive dynamics of cycling}{Sport Science for Health, 2017}
+\pub{\textbf{A. Zignoli}, F. Biral, B. Pellegrini, A. Jinha, W. Herzog, F. Schena}{An optimal control solution to the predictive dynamics of cycling}{Sport Sciences for Health, 2017}
 
-\section{Publications — Journal Papers (Co-Author, newest first)}
+\section{Journal Papers — Co-Author (newest first)}
+
+\pub{D. Keir, \textbf{A. Zignoli}, F.M. Maturana, D. Iannetta, J.M. Murias}{AI-driven analysis of cardiopulmonary exercise tests to identify gas exchange and ventilatory thresholds}{Sports Medicine, 2026}
+
+\pub{K. Skroce, L.V. Turner, \textbf{A. Zignoli}, D.J. Lipman, H.C. Zisser, M.C. Riddell}{Beyond euglycemia: case studies using continuous glucose monitoring in elite athletes without diabetes during record athletic events}{Sensors, 2026}
+
+\pub{K. Skroce, \textbf{A. Zignoli}, L.V. Turner, D.J. Lipman, M.C. Riddell, H.C. Zisser}{Continuous glucose monitoring–derived glucose metrics over time in physically active adults without diabetes using a commercial continuous glucose monitoring application}{Journal of Diabetes Science and Technology, 2026}
 
 \pub{B. Bizet, M. Trinchi, F. Nardello, F. Bombieri, \textbf{A. Zignoli}, P. Zamparo, A. Monte}{Quantitative ultrasound radiofrequency analysis for monitoring Parkinson's disease}{Neuroscience, 2026}
 
-\pub{K. Skroce, L.V. Turner, \textbf{A. Zignoli}, D.J. Lipman, H.C. Zisser, M.C. Riddell}{Beyond Euglycemia: Case Studies Using CGM in Elite Athletes Without Diabetes During Record Events}{(in press)}
+\pub{F. Malizia, \textbf{A. Zignoli}, K.E. Teigen Giljarhus}{Topical collection: Fluid Dynamics in Sports}{Sports Engineering (Editorial), 2025}
 
-\pub{K. Skroce, \textbf{A. Zignoli}, L.V. Turner, D.J. Lipman, M.C. Riddell, H.C. Zisser}{CGM-derived glucose metrics over time in physically active adults without diabetes}{(in press)}
+\pub{K. Skroce, \textbf{A. Zignoli}, N. Mihic, D.J. Lipman, L.V. Turner, M.C. Riddell, H.C. Zisser}{Continuous glucose monitoring profiles in elite-level professional European football players}{Journal of Diabetes Science and Technology, 2025}
 
-\pub{F. Malizia, \textbf{A. Zignoli}, K.E. Teigen Giljarhus}{Topical collection: Fluid Dynamics in Sports}{Sports Engineering, 2025}
+\pub{A. Fornasiero, A.G. Represas, \textbf{A. Zignoli}, F. Stella, M. Rakobowchuk, L. Mourot}{Moderate heart rate-matched hypoxic exercise: autonomic and cardiovascular responses to different degrees of hypoxic stress}{European Journal of Applied Physiology, 2025}
 
-\pub{K. Skroce, \textbf{A. Zignoli}, N. Mihic, D.J. Lipman, L.V. Turner, M.C. Riddell, H.C. Zisser}{Continuous Glucose Monitoring Profiles in Elite-Level Professional European Football Players}{Journal of Diabetes Science and Technology, 2025}
+\pub{M. Tarocchi, A. Pellegrino, K. Skroce, \textbf{A. Zignoli}, L.C. Cavadini, C. Bodini, G. Pagliai, L. Toncelli, L. Stefani, S. Vanni, M. Boddi, A. Modesti, P.A. Modesti}{Assessing energy availability and glucose dynamics in adolescent cyclists: implications for nutritional interventions during the competitive season}{Nutrients, 2024}
 
-\pub{A. Fornasiero, A.G. Represas, \textbf{A. Zignoli}, F. Stella, M. Rakobowchuk, L. Mourot}{Moderate heart rate-matched hypoxic exercise: autonomic and cardiovascular responses}{European Journal of Applied Physiology, 2025}
+\pub{D. Fruet, \textbf{A. Zignoli}, R. Modena, B. Pellegrini, L. Gastaldi, L. Bortolan}{Design and development of a feedback system for automatic treadmill speed adaptation}{Proc.\ IMechE Part P: Journal of Sports Engineering and Technology, 2024}
 
-\pub{M. Tarocchi, A. Pellegrino, K. Skroce, \textbf{A. Zignoli} \textit{et al.}}{Assessing Energy Availability and Glucose Dynamics in Adolescent Cyclists}{Nutrients, 2024}
+\pub{K. Skroce, \textbf{A. Zignoli}, F.Y. Fontana, F.M. Maturana, D. Lipman, A. Tryfonos, M.C. Riddell, H.C. Zisser}{Real world interstitial glucose profiles of a large cohort of physically active men and women}{Sensors, 2024}
 
-\pub{D. Fruet, \textbf{A. Zignoli}, R. Modena, B. Pellegrini, L. Gastaldi, L. Bortolan}{Design and development of a feedback system for automatic treadmill speed adaptation}{Proc.\ IMechE Part P: J.\ Sports Eng.\ Tech., 2024}
+\pub{A. Fornasiero, \textbf{A. Zignoli}, B. Pellegrini, F. Schena, G. Doucende, L. Mourot}{The effects of a 6-hour ultra-endurance run on postexercise parasympathetic reactivation responses}{Journal of Sports Medicine and Physical Fitness, 2023}
 
-\pub{K. Skroce, \textbf{A. Zignoli}, F.Y. Fontana, F.M. Maturana, D. Lipman, A. Tryfonos, M.C. Riddell, H.C. Zisser}{Real World Interstitial Glucose Profiles of a Large Cohort of Physically Active Men and Women}{Sensors, 2024}
+{\hangindent=1em\hangafter=1\small A. Fornasiero, A. Savoldelli, \textbf{A. Zignoli}, A. Callovini, M. Decet, L. Bortolan, F. Schena, B. Pellegrini. \textit{Eager to set a record in a vertical race? Test your VO$_2$max first!} Journal of Sports Sciences, 2023.\par\vspace{3pt}}
 
-\pub{A. Fornasiero, \textbf{A. Zignoli}, B. Pellegrini, F. Schena, G. Doucende, L. Mourot}{Effects of a 6-hour ultra-endurance run on post-exercise parasympathetic reactivation responses}{J.\ Sports Medicine and Physical Fitness, 2023}
+\pub{V. Muollo, \textbf{A. Zignoli}, L. Ghiotto, C. Milanese, M. Zamboni, F. Schena, A.P. Rossi}{Knee flexor and extensor torque ratio in elderly men and women with and without obesity: a cross-sectional study}{Aging Clinical and Experimental Research, 2021}
 
-\pub{A. Fornasiero, A. Savoldelli, \textbf{A. Zignoli} \textit{et al.}}{Eager to set a record in a vertical race? Test your VO2max first!}{Journal of Sports Sciences, 2023}
+\pub{A. Fornasiero, \textbf{A. Zignoli}, M. Rakobowchuk, F. Stella, S. Skafidas, A. Savoldelli, B. Pellegrini, F. Schena, L. Mourot}{Post-exercise cardiac autonomic and cardiovascular responses to heart rate-matched and work rate-matched hypoxic exercise}{European Journal of Applied Physiology, 2021}
 
-\pub{V. Muollo, \textbf{A. Zignoli}, L. Ghiotto \textit{et al.}}{Knee flexor and extensor torque ratio in elderly men and women with and without obesity}{Aging Clinical and Experimental Research, 2021}
+\pub{A. Fornasiero, \textbf{A. Zignoli}, M. Rakobowchuk, F. Stella, S. Skafidas, A. Savoldelli, B. Pellegrini, F. Schena, L. Mourot}{Response to Chaen and Trapellieni re: ``Shortening work-rest durations reduces physiological and perceptual load during uphill walking in simulated cold high-altitude conditions''}{High Altitude Medicine \& Biology (Letter), 2021}
 
-\pub{A. Fornasiero, \textbf{A. Zignoli}, M. Rakobowchuk \textit{et al.}}{Post-exercise cardiac autonomic and cardiovascular responses to HR-matched and work rate-matched hypoxic exercise}{European Journal of Applied Physiology, 2021}
+\pub{V. Muollo, A. Rossi, \textbf{A. Zignoli}, M. Teso, C. Milanese, V. Cavedon, M. Zamboni, F. Schena, C. Capelli, S. Pogliaghi}{Full characterisation of knee extensors’ function in ageing: effect of sex and obesity}{International Journal of Obesity, 2020}
 
-\pub{V. Muollo, A. Rossi, \textbf{A. Zignoli} \textit{et al.}}{Full characterisation of knee extensors' function in ageing: effect of sex and obesity}{International Journal of Obesity, 2020}
+\pub{A. Monte, \textbf{A. Zignoli}}{Muscle and tendon stiffness and belly gearing positively correlate with rate of torque development during explosive fixed end contractions}{Journal of Biomechanics, 2020}
 
-\pub{A. Monte, \textbf{A. Zignoli}}{Muscle and tendon stiffness and belly gearing positively correlate with rate of torque development}{Journal of Biomechanics, 2020}
+\pub{L. Mourot, A. Fornasiero, M. Rakobowchuk, L. Isacco, A. Brighenti, F. Stella, \textbf{A. Zignoli}, B. Pellegrini, C. Tarperi, F. Schena}{Post-exercise hypotension and reduced cardiac baroreflex after half-marathon run: in men, but not in women}{International Journal of Environmental Research and Public Health, 2020}
 
-\pub{L. Mourot, A. Fornasiero, M. Rakobowchuk, \textbf{A. Zignoli} \textit{et al.}}{Post-exercise hypotension and reduced cardiac baroreflex after half-marathon run: in men, not in women}{Int.\ J.\ Environmental Research and Public Health, 2020}
+\pub{A. Fornasiero, A. Savoldelli, F. Stella, A. Callovini, L. Bortolan, \textbf{A. Zignoli}, D. Low, L. Mourot, F. Schena, B. Pellegrini}{Shortening work-rest durations reduces physiological and perceptual load during uphill walking in simulated cold high-altitude conditions}{High Altitude Medicine \& Biology, 2020}
 
-\pub{A. Fornasiero, A. Savoldelli, \textbf{A. Zignoli} \textit{et al.}}{Shortening Work-Rest Durations Reduces Physiological and Perceptual Load During Uphill Walking in Cold High-Altitude Conditions}{High Altitude Medicine \& Biology, 2020}
+\pub{L. Mourot, A. Fornasiero, M. Rakobowchuk, S. Skafidas, A. Brighenti, F. Stella, \textbf{A. Zignoli}, A. Savoldelli, B. Pellegrini, E. Danese, G. Lippi, C. Tarperi, F. Schena}{Similar cardiovascular and autonomic responses in trained type 1 diabetes mellitus and healthy participants in response to half marathon}{Diabetes Research and Clinical Practice, 2019}
 
-\pub{L. Mourot, A. Fornasiero, \textbf{A. Zignoli} \textit{et al.}}{Similar cardiovascular and autonomic responses in trained T1DM and healthy participants after half marathon}{Diabetes Research and Clinical Practice, 2019}
+\pub{A. Fornasiero, S. Skafidas, F. Stella, \textbf{A. Zignoli}, A. Savoldelli, M. Rakobowchuk, B. Pellegrini, F. Schena, L. Mourot}{Cardiac autonomic and physiological responses to moderate-intensity exercise in hypoxia}{International Journal of Sports Medicine, 2019}
 
-\pub{A. Fornasiero, S. Skafidas, F. Stella, \textbf{A. Zignoli} \textit{et al.}}{Cardiac autonomic and physiological responses to moderate-intensity exercise in hypoxia}{Int.\ Journal of Sport Medicine, 2019}
+\pub{A. Fornasiero, A. Savoldelli, S. Skafidas, F. Stella, L. Bortolan, G. Boccia, \textbf{A. Zignoli}, F. Schena, L. Mourot, B. Pellegrini}{Delayed parasympathetic reactivation and sympathetic withdrawal following maximal cardiopulmonary exercise testing (CPET) in hypoxia}{European Journal of Applied Physiology, 2018}
 
-\pub{A. Fornasiero, A. Savoldelli, \textbf{A. Zignoli} \textit{et al.}}{Delayed parasympathetic reactivation and sympathetic withdrawal following maximal CPET in hypoxia}{European Journal of Applied Physiology, 2018}
+\pub{A. Fornasiero, A. Savoldelli, G. Boccia, \textbf{A. Zignoli}, L. Bortolan, F. Schena, B. Pellegrini}{Physiological factors associated with ski-mountaineering vertical race performance}{Sport Sciences for Health, 2017}
 
-\pub{A. Fornasiero, A. Savoldelli, G. Boccia, \textbf{A. Zignoli} \textit{et al.}}{Physiological factors associated with ski-mountaineering vertical race performance}{Sport Science for Health, 2017}
+\pub{G. Vernillo, A. Savoldelli, S. Skafidas, \textbf{A. Zignoli}, A. La Torre, B. Pellegrini, G. Giardini, P. Trabucchi, G.P. Millet, F. Schena}{An extreme mountain ultra-marathon decreases the cost of uphill walking and running}{Frontiers in Physiology, 2016}
 
-\pub{G. Vernillo, A. Savoldelli, \textbf{A. Zignoli} \textit{et al.}}{An Extreme Mountain Ultra-Marathon Decreases the Cost of Uphill Walking and Running}{Frontiers in Physiology, 2016}
+\pub{G. Vernillo, A. Savoldelli, \textbf{A. Zignoli}, S. Skafidas, A. Fornasiero, A. La Torre, L. Bortolan, B. Pellegrini, F. Schena}{Energy cost and kinematics of level, uphill and downhill running: fatigue-induced changes after a mountain ultramarathon}{Journal of Sports Sciences, 2015}
 
-\pub{G. Vernillo, A. Savoldelli, \textbf{A. Zignoli} \textit{et al.}}{Energy Cost and Kinematics of Level, Uphill and Downhill Running: Fatigue-Induced Changes After a Mountain Ultramarathon}{Journal of Sports Science, 2015}
+\pub{G. Vernillo, A. Savoldelli, \textbf{A. Zignoli}, P. Trabucchi, B. Pellegrini, G.P. Millet, F. Schena}{Influence of the world's most challenging mountain ultra-marathon on energy cost and running mechanics}{European Journal of Applied Physiology, 2014}
 
-\pub{G. Vernillo, A. Savoldelli, \textbf{A. Zignoli} \textit{et al.}}{Influence of the world's most challenging mountain ultra-marathon on energy cost and running mechanics}{European Journal of Applied Physiology, 2014}
+\section{Book Chapters}
 
-\section{Publications — Peer-Reviewed Conference Proceedings (newest first)}
+\pub{N.J.A. Berger, P.B. Laursen, \textbf{A. Zignoli}}{Integration of artificial intelligence in coaching}{In: \textit{The Routledge Handbook of Cycling Science}, Routledge, 2026}
 
-\pub{A. Giorgi, B. Martinez-Gonzalez, M. Vicini, \textbf{A. Zignoli}, K. Skroce}{Continuous Glucose Monitoring of Non-Diabetic Professional Cyclists during a Training Camp}{Science \& Cycling Conf., 2023}
+\section{Peer-Reviewed Conference Proceedings (newest first)}
 
-\pub{\textbf{A. Zignoli}, D. Fruet}{Automatic Generation of Realistic CPET Data With a Conditional Generative Adversarial Neural Network}{Workshop Sport, Technology and Research — IEEE, 2022}
+\pub{A. Giorgi, B. Martinez-Gonzalez, M. Vicini, \textbf{A. Zignoli}, K. Skroce}{Continuous glucose monitoring of non-diabetic professional cyclists during a training camp}{Science \& Cycling Conference, 2023}
 
-\pub{D. Fruet, \textbf{A. Zignoli}, V. Fontanari \textit{et al.}}{Developing a Testing Protocol to Assess the Mechanical Properties of High-Level Cycling Shoes}{Workshop Sport, Technology and Research — IEEE, 2022}
+\pub{\textbf{A. Zignoli}, D. Fruet}{Automatic generation of realistic cardiopulmonary exercise test data with a conditional generative adversarial neural network}{Workshop on Sport, Technology and Research — IEEE, 2022}
 
-\pub{\textbf{A. Zignoli}, L. Mourot, D. Fruet}{Estimating Running Kinematics Variability With an IMU Sensor on the Runner's Thorax}{Workshop Sport, Technology and Research — IEEE, 2022}
+\pub{D. Fruet, \textbf{A. Zignoli}, V. Fontanari, F. Biral, S. Raghavendra, M. Pezzato, E. Saeter}{Developing a testing protocol to assess the mechanical properties of high-level cycling shoes}{Workshop on Sport, Technology and Research — IEEE, 2022}
 
-\pub{\textbf{A. Zignoli}, L. Tonelli, D. Fruet, F. Biral, V. Fontanari}{Biomechanical Analysis and Modeling of ACL Rupture Conditions: Focus on Female Soccer Players}{Workshop Sport, Technology and Research — IEEE, 2022}
+\pub{\textbf{A. Zignoli}, L. Mourot, D. Fruet}{Estimating running kinematics variability with an IMU sensor placed on the runner's thorax}{Workshop on Sport, Technology and Research — IEEE, 2022}
 
-\pub{N. Peghini, \textbf{A. Zignoli}, D. Gandolfi, P. Rota, P. Bosetti}{Real-time cross-dataset quality production assessment in industrial laser cutting machines}{1st Workshop Industrial Machine Learning — ICPR, 2020}
+\pub{\textbf{A. Zignoli}, L. Tonelli, D. Fruet, F. Biral, V. Fontanari}{Biomechanical analysis and modeling of anterior cruciate ligament rupture conditions: focus on female soccer players}{Workshop on Sport, Technology and Research — IEEE, 2022}
 
-\pub{\textbf{A. Zignoli}, F. Biral, K. Yokoyama, T. Shimono}{Including a musculoskeletal model in the control loop of an assistive robot for optimal target forces}{IECON — IEEE Industrial Electronics Society, 2019}
+\pub{N. Peghini, \textbf{A. Zignoli}, D. Gandolfi, P. Rota, P. Bosetti}{Real-time cross-dataset quality production assessment in industrial laser cutting machines}{1st International Workshop on Industrial Machine Learning — ICPR, 2020}
 
-\pub{\textbf{A. Zignoli}, T. Shimono, F. Biral}{Rationale for researching in DOB/OC-based rehabilitation robots: simulation results}{IECON — IEEE Industrial Electronics Society, 2018}
+\pub{\textbf{A. Zignoli}, F. Biral, K. Yokoyama, T. Shimono}{Including a musculoskeletal model in the control loop of an assistive robot for the design of optimal target forces}{IECON, Annual Conference of the IEEE Industrial Electronics Society, 2019}
 
-\pub{\textbf{A. Zignoli}, L. Beatrici, F. Biral}{Analysis of assistive strategies for electric bikes including rider physiological characteristics}{IDETC/CIE — ASME, 2018}
+\pub{\textbf{A. Zignoli}, T. Shimono, F. Biral}{Rationale for researching in DOB/OC-based rehabilitation robots: simulation results}{IECON, Annual Conference of the IEEE Industrial Electronics Society, 2018}
 
-\pub{D. Fruet, \textbf{A. Zignoli}, L. Bortolan, L. Gastaldi, B. Pellegrini}{Kinect-based system for self-adjusting treadmill speed in cross-country indoor ski}{Int.\ Conf.\ Soft-Computing \& Networks, 2015}
+\pub{\textbf{A. Zignoli}, L. Beatrici, F. Biral}{Analysis of assistive strategies for electric bikes that include rider's physiological characteristics}{International Design Engineering Technical Conferences \& Computers and Information in Engineering Conference (ASME), 2018}
 
-\pub{\textbf{A. Zignoli}, F. Biral, A.A. Popov}{Application of non-linear model predictive control to the driving task}{FAST-zero Symposium, 2011}
+\pub{D. Fruet, \textbf{A. Zignoli}, L. Bortolan, L. Gastaldi, B. Pellegrini}{Kinect based system for self-adjusting treadmill speed in cross-country indoor ski}{International Conference on Soft-Computing \& Networks, 2015}
 
-\section{Conference Contributions (Selected, as Leading Author)}
+\pub{\textbf{A. Zignoli}, F. Biral, A.A. Popov}{Application of non-linear model predictive control to the driving task}{First International Symposium on Future Active Safety Technology toward zero-traffic-accident (FAST-zero), 2011}
 
-\begin{itemize}
-  \item \textit{Incorporating the maximal mean power profile in time trial simulations} — Cycling Science Conf., Florence, 2024.
-  \item \textit{DeMotu project: design and production of a 3D printed human knee for biomechanics research} — MSH, 2019; ESB, 2019.
-  \item \textit{Modeling the acute physiological response to cycling: the blood lactate concentration challenge} — Modelling in Endurance Sports Workshop, 2016.
-  \item \textit{An optimal control approach to the HIIT design} — World Congress of Cycling Science, 2016.
-  \item \textit{Application to cycling of a bioenergetic model} — World Congress of Cycling Science, 2014; MSH, 2013, 2015.
-\end{itemize}
+\section{International Conference Contributions — First Author}
+
+\pub{\textbf{A. Zignoli}, F. Biral}{Incorporating the maximal mean power profile in time trial simulations for more efficient optimal pacing strategy calculations}{Cycling Science Conference, Florence, 2024}
+
+\pub{\textbf{A. Zignoli}, C. Malacarne, P. Bosetti, L. Bortolan, D. Tombolato, F. Biral}{DeMotu project: design and production of a 3D printed human knee for research in biomechanics}{MSH, Mountain Sport and Health, 2019}
+
+\pub{\textbf{A. Zignoli}, C. Malacarne, P. Bosetti, L. Bortolan, D. Tombolato, M.G. Pandy, F. Biral}{3D printed anatomical model of the human knee joint as a research tool in biomechanics}{European Society of Biomechanics, 2019}
+
+\pub{\textbf{A. Zignoli}, A. Fornasiero, M. Morelli, F. Biral, E. Bertolazzi, B. Pellegrini, F. Schena}{Modeling the acute physiological response to cycling exercise: the blood lactate concentration challenge}{Workshop: Modelling in Endurance Sports, 2016}
+
+\pub{\textbf{A. Zignoli}, A. Fornasiero, A. Savoldelli, M. Morelli, E. Bertolazzi, F. Biral, B. Pellegrini}{An optimal control approach to the high intensity interval training design}{World Congress of Cycling Science, 2016}
+
+\pub{\textbf{A. Zignoli}, F. Biral, B. Pellegrini, F. Schena}{What virtual modelling can tell us about bioenergetics and biomechanics in cycling}{VI International Congress Mountain Sport and Health, 2015}
+
+\pub{\textbf{A. Zignoli}, A. Savoldelli, F. Biral, B. Pellegrini, F. Schena}{Application to cycling of a bioenergetic model: towards a multi-level biomechanical model for global cyclist performance analysis}{World Congress of Cycling Science, 2014}
+
+\pub{\textbf{A. Zignoli}, F. Biral, B. Pellegrini, F. Schena}{Experimentally validated cyclist kinematic model: towards a multi-level biomechanical model for optimal performance analysis}{V International Congress Mountain Sport and Health, 2013}
+
+{\small Further: 6 international conference contributions as co-author, 10 national conference contributions, and 4 workshops (list on request).}
 
 %% ── TEACHING \& SERVICE ─────────────────────────────────────────────────────
 \section{Teaching, Mentoring \& Service}
 
 \textbf{Teaching:}
 \begin{itemize}
-  \item 2019–2024: Lab module, \textit{Technology and Innovation in Sports}, MSc Phys.\ Ed., Univ.\ Verona / Trento.
-  \item 2015–2018: Lab module, \textit{Technology of Measurement Systems}, MSc Phys.\ Ed., Univ.\ Verona.
-  \item 2013–2015: Lab module, \textit{Movement and Sport Biomechanics}, MSc Phys.\ Ed., Univ.\ Verona.
+  \item Since 2021: Modelling module (3 credits), \textit{Technology and Innovation in Sports}, MSc Exercise Science and Human Movement, Univ.\ Trento \& Verona.
+  \item 2019–2022: Lab module (teaching assistant), \textit{Technology and Innovation in Sports}, MSc Physical Education and Sport, Univ.\ Verona / Trento.
+  \item 2015–2018: Lab module (teaching assistant), \textit{Technology of Measurement Systems}, MSc Physical Education and Sport, Univ.\ Verona.
+  \item 2013–2015: Lab module (teaching assistant), \textit{Movement and Sport Biomechanics}, MSc Physical Education and Sport, Univ.\ Verona.
 \end{itemize}
 
-\textbf{Co-advisor:} 9 master theses (Univ.\ Trento: Mechatronics, Materials Engineering; Univ.\ Verona: Phys.\ Ed.).
+\textbf{Mentoring \& leadership:} co-advised 9 MSc theses (Univ.\ Trento: Mechatronics, Materials Engineering; Univ.\ Verona: Physical Education); mentored interns; led multiple research and industry projects.
 
-\textbf{Reviewer:} IECON, Transactions in Mechatronics, J.\ Sports Sciences, Frontiers in Physiology, Cycling Science Journal, SJMSS, Plos One, Sports Engineering, Nature Scientific Communications, and others.
+\textbf{Research governance:} prepared and submitted study protocols for ethics committee approval on multiple occasions.
+
+\textbf{Reviewer:} IECON, Transactions in Mechatronics, J.\ Sports Sciences, Frontiers in Physiology, Cycling Science Journal, Scand.\ J.\ Med.\ Sci.\ Sports, PLOS ONE, Sports Engineering, and others.
 
 %% ── MEDIA & OUTREACH ────────────────────────────────────────────────────────
-\section{Media \& Outreach (Selected Podcast Appearances)}
+\section{Media \& Outreach (Podcast Appearances)}
 
 \begin{itemize}
   \item \textit{AI Agents, HRV Readiness \& the Next Era of Training} — Training Science Podcast, Dec 2025.
@@ -277,10 +305,8 @@
   \item \textit{What AI-Powered Training Is \& What It Is Not} — Paul Laursen Podcast, Jun 2022.
 \end{itemize}
 
-%% ── REFERENCES ──────────────────────────────────────────────────────────────
 \section{References}
 
-\textbf{Prof.\ Francesco Biral} — \href{mailto:francesco.biral@unitn.it}{francesco.biral@unitn.it} \quad
-\textbf{Paul Laursen} — \href{mailto:paul@athletica.ai}{paul@athletica.ai}
+{\small Available on request.}
 
 \end{document}

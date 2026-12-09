@@ -18,7 +18,8 @@ export async function Hero() {
       ? {
           icon: FileText,
           label: 'Research',
-          primary: `${publications.length} peer-reviewed papers`,
+          // OpenAlex also counts a book chapter, conference abstracts and a letter, so not "peer-reviewed papers"
+          primary: `${publications.length} publications`,
           secondary: `${citationCount.toLocaleString()} citations`,
         }
       : { icon: FileText, label: 'Research', primary: 'Peer-reviewed papers', secondary: 'Sports science and AI' },

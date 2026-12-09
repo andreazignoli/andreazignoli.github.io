@@ -57,7 +57,7 @@ const researchRoles = [
   {
     title: 'Doctoral Researcher',
     org: 'University of Verona',
-    period: '2012 – 2016',
+    period: '2013 – 2016',
     description: 'Exercise physiology and performance analysis with Dr. B. Pellegrini',
   },
 ]
@@ -65,7 +65,7 @@ const researchRoles = [
 const education = [
   { degree: 'Ph.D. Sports Science', institution: 'University of Verona', year: '2016' },
   { degree: 'M.Eng. Mechatronics', institution: 'University of Trento', year: '2011' },
-  { degree: 'B.Eng. Industrial Engineering', institution: 'University of Trento', year: '2009' },
+  { degree: 'B.Eng. Industrial Engineering', institution: 'University of Trento', year: '2008' },
 ]
 
 const techStack = {
@@ -111,7 +111,7 @@ export default function CVPage() {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
-              Full CV
+              Extended CV
             </a>
             <a
               href="/images/Andrea_Resume.pdf"

@@ -24,9 +24,9 @@ export function Background() {
                 study robotics and ended up studying the most wonderfully made machine: the human body.
               </p>
               <p className="text-foreground/60 text-sm leading-relaxed">
-                Post-doctoral research at the University of Trento (sport performance modelling),
-                Yokohama National University (rehabilitation robotics), and the University of Verona
-                (exercise physiology).
+                Doctoral research at the University of Verona (exercise physiology), then
+                post-doctoral research at Yokohama National University (rehabilitation robotics) and
+                the University of Trento (sport performance modelling).
               </p>
               <p className="text-foreground/60 text-sm leading-relaxed">
                 I maintain active research collaborations and publish in peer-reviewed journals.

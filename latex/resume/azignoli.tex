@@ -104,20 +104,21 @@ columnsep=1.2cm}
 \addbibresource{sample.bib}
 
 \begin{document}
+% Public 2-page résumé (andreazignoli.com/cv). Compile with: lualatex azignoli.tex (biber azignoli; lualatex azignoli.tex)
+% Publish: cp azignoli.pdf ../../public/images/Andrea_Resume.pdf
+% Keep dates in sync with latex/CV/compact.tex and src/content/clients.ts / src/app/cv/page.tsx.
 \name{Andrea Zignoli}
-\tagline{M.Eng, PhD | Applied Research Scientist \& Consultant in Sport Technology}
-% Cropped to square from https://en.wikipedia.org/wiki/Marissa_Mayer#/media/File:Marissa_Mayer_May_2014_(cropped).jpg, CC-BY 2.0
+\tagline{M.Eng., PhD | AI Sport Tech Consultant \& Applied Research Scientist}
 %% You can add multiple photos on the left or right
-\photoR{2.5cm}{profile_pic_1_1}
+\photoR{2.5cm}{profile_pic_small}
 % \photoL{2cm}{Yacht_High,Suitcase_High}
 \personalinfo{%
   % Not all of these are required!
   % You can add your own with \printinfo{symbol}{detail}
   \email{andrea.zignoli@unitn.it}
 %   \phone{000-00-0000}
-  \mailaddress{Via Barbassa, 37029, Verona}
-  \location{Italy}\\
-  \homepage{andreazignoli.github.io/}
+  \location{Verona, Italy}\\
+  \homepage{andreazignoli.com}
   \twitter{@andrea_zignoli}
   \linkedin{andrea-zignoli-8080a438}
   \researchgate{Andrea-Zignoli}
@@ -160,16 +161,9 @@ I'm an applied research scientist with 10+ years of experience developing AI-dri
 
 \divider
 
-\cvevent{Consultant}{Tymewear}{November 2024 -- Ongoing}{Remote location}
+\cvevent{AI Consultant}{Tyme Wear}{Dec 2024 -- Ongoing}{Remote location}
 \begin{itemize}
-\item AI features development - ML models - back-end development. 
-\end{itemize}
-
-\divider
-
-\cvevent{Consultant}{Enhance-d}{June 2024 -- Ongoing}{Remote location}
-\begin{itemize}
-\item Development of DL models from sport-wearable data sources. 
+\item Deep-learning models for physiological signal processing and back-end solutions for wearable tech.
 \end{itemize}
 
 % \begin{itemize}
@@ -181,9 +175,11 @@ I'm an applied research scientist with 10+ years of experience developing AI-dri
 
 \cvachievement{\faCode}{Machine Learning Development}{Python: Scikit Learn - Pandas - Keras - Tensorflow}
 \divider\\
-\cvachievement{\faShip}{Containerization \& Backend Development}{Docker | Python: Flask | Shiny (R)}
+\cvachievement{\faShip}{Containerization \& Backend Development}{Docker | Python: FastAPI - Flask | Shiny (R)}
 \divider\\
-\cvachievement{\faCloud}{Cloud Deployment}{Heroku | AWS Lightsails}
+\cvachievement{\faCloud}{Cloud Deployment}{Heroku | AWS Lambda - Lightsail}
+\divider\\
+\cvachievement{\faRobot}{LLM Pipelines}{RAG - Agentic frameworks - Claude Code}
 
 \cvsection{How I spend my time}
 
@@ -207,21 +203,21 @@ I'm an applied research scientist with 10+ years of experience developing AI-dri
 
 \cvsection{Working experience}
 
-\cvevent{Teaching Fellow}{Department of Cellular, Computational and Integrative Biology - CIBIO, University of Trento}{Dec 2021 -- Ongoing}{Trento, I}
+\cvevent{Teaching Fellow}{CIBIO, University of Trento}{Dec 2021 -- Ongoing}{Trento, I}
 \begin{itemize}
-\item Instructor for the 3-credit module on Modeling within the Technology and Innovation in Sports course in the Master’s program in Exercise Science and Human Movement
+\item 3-credit Modelling module, Technology and Innovation in Sports, MSc Exercise Science and Human Movement
 \end{itemize}
 
 \divider
 
-\cvevent{Fellow Researcher}{Department of Industrial Engineering, University of Trento}{Dec 2020 -- Ongoing}{Trento, I}
+\cvevent{Fellow Researcher}{Department of Industrial Engineering, University of Trento}{Apr 2022 -- Ongoing}{Trento, I}
 \begin{itemize}
-\item Development and deployment of mathematical models for sport technology applications.
+\item Mathematical models for sport technology applications.
 \end{itemize}
 
 \divider
 
-\cvevent{Associate Editor}{Sports Engineering, the official journal of the International Sports Engineering Association (ISEA)}{Oct 2021 -- Ongoing}{Remote location}
+\cvevent{Associate Editor}{Sports Engineering (Springer), journal of the ISEA}{Dec 2021 -- Ongoing}{Remote location}
 
 \begin{itemize}
 \item Handling and reviewing research papers. 
@@ -230,18 +226,24 @@ I'm an applied research scientist with 10+ years of experience developing AI-dri
 
 \divider
 
-\cvevent{Applied Research Scientist}{Supersapiens}{Apr 2020 -- Apr 2024}{Remote location}
+\cvevent{AI Consultant}{Enhance-d}{Jan 2025 -- Jun 2025}{Remote location}
 \begin{itemize}
-\item Data analysis and report creation (internal, coaches, athletes, users)
-\item Product design and scientific support
+\item Agentic AI frameworks, LLM pipelines, back-end systems.
+\end{itemize}
+
+\divider
+
+\cvevent{Data Scientist (full-time)}{Supersapiens}{Apr 2021 -- Mar 2024}{Remote location}
+\begin{itemize}
+\item CGM signal processing, time-series analysis, anomaly detection
+\item Reports, product design and scientific support
 \end{itemize}
 
 \divider
 
 \cvevent{Functional evaluation centre}{CeRiSM Sport Mountain and Health Research Centre}{Apr 2012 -- Oct 2017}{Trento, I}
 \begin{itemize}
-\item Data collection and athlete functional evaluation
-\item Scientific writing
+\item Data collection, athlete functional evaluation, scientific writing
 \end{itemize}
 
 \cvsection{Key Publications}
@@ -271,13 +273,13 @@ I'm an applied research scientist with 10+ years of experience developing AI-dri
 \cvevent{M.Eng.\ in Mechatronics}{University of Trento, Trento, Italy}{Sept 2008 -- March 2011}{}
 
 
-\cvsection{Metrics \tiny{(Scopus)}}
+\cvsection{Metrics}
 
-\cvachievement{\faTasks}{43 peer-reviewed publications}{41\% first-author | 8\% single-author}
+\cvachievement{\faTasks}{45 journal publications}{19 first-author | 4 single-author; plus 11 conference proceedings and 1 book chapter}
 
 \divider
 
-\cvachievement{\faProjectDiagram}{329 Citations (H-index 10)}{20.5\% (8 documents) in the top 25\% most cited documents worldwide}
+\cvachievement{\faProjectDiagram}{750+ citations (h-index 15)}{OpenAlex, Dec 2026}
 
 \cvsection{Coding Skills}
 
@@ -313,7 +315,7 @@ Process and interpret cardiopulmonary exercise tests with AI technologies.
 
 \divider  
 
-\cvachievement{\faBatteryHalf}{Workout Reserve}{\href{https://andreazignoli.github.io/athletica-workout-reserve/}{\textcolor{blue}{github.io}}}  
+\cvachievement{\faBatteryHalf}{Workout Reserve}{\href{https://athletica-workout-reserve-vercel.vercel.app/}{\textcolor{blue}{vercel.app}}}
 The Athletica Workout Reserve Connect IQ App for endurance athletes.
 
 \divider  
@@ -333,15 +335,7 @@ Running step frequency analysis using IMUs and deep learning models.
 
 \cvsection{Referees}
 
-\cvref{Prof.\ Paul B. Laursen}{HIIT Science}{paul@hiitscience.com}
-{1311 Lee Road, \\
-Revelstoke, B.C., Canada}
-
-\divider
-
-% \cvref{name}{email}{mailing address}
-\cvref{Prof.\ Francesco Biral}{University of Trento}{francesco.biral@unitn.it}
-{Via Sommarive 9, 38123\\Trento, Italy}
+Available on request.
 
 \end{paracol}
 

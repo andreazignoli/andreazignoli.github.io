@@ -104,7 +104,7 @@ export default function CVPage() {
           <p className="text-foreground/50 text-sm pt-1">AI Sport Tech Consultant · Verona, Italy</p>
           <div className="flex gap-3 pt-1 flex-wrap">
             <a
-              href="/images/Andrea_CV_feb_2026.pdf"
+              href="/images/Andrea_CV.pdf"
               download
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-accent-foreground text-sm font-semibold hover:bg-accent/90 transition-colors"
             >
@@ -114,7 +114,7 @@ export default function CVPage() {
               Full CV
             </a>
             <a
-              href="/images/Andrea_Resume_fall_25.pdf"
+              href="/images/Andrea_Resume.pdf"
               download
               className="inline-flex items-center gap-2 px-4 py-2 glass rounded-lg text-foreground/70 text-sm font-medium hover:text-foreground hover:bg-foreground/[0.08] transition-colors"
             >

@@ -7,6 +7,30 @@ export const metadata: Metadata = {
   description: 'Curriculum vitae of Andrea Zignoli, AI Sport Tech Consultant.',
 }
 
+// PDFs built from latex/: CV/compact.tex (full), CV/compact_short.tex (short), resume/azignoli.tex (visual).
+// Update the page counts if a rebuild changes them.
+const downloads = [
+  {
+    label: 'Full CV',
+    detail: '6 pages · all publications',
+    href: '/images/Andrea_CV.pdf',
+    fileName: 'Andrea_Zignoli_CV_full.pdf',
+    primary: true,
+  },
+  {
+    label: 'Short CV',
+    detail: '2 pages · plain, ATS-friendly',
+    href: '/images/Andrea_CV_short.pdf',
+    fileName: 'Andrea_Zignoli_CV_short.pdf',
+  },
+  {
+    label: 'Visual résumé',
+    detail: '2 pages · designed layout',
+    href: '/images/Andrea_Resume.pdf',
+    fileName: 'Andrea_Zignoli_Resume.pdf',
+  },
+]
+
 const currentClients = [
   {
     name: 'Athletica.ai',
@@ -102,27 +126,27 @@ export default function CVPage() {
             Andrea <GradientText>Zignoli</GradientText>
           </h1>
           <p className="text-foreground/50 text-sm pt-1">AI Sport Tech Consultant · Verona, Italy</p>
-          <div className="flex gap-3 pt-1 flex-wrap">
-            <a
-              href="/images/Andrea_CV.pdf"
-              download
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-accent-foreground text-sm font-semibold hover:bg-accent/90 transition-colors"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              Extended CV
-            </a>
-            <a
-              href="/images/Andrea_Resume.pdf"
-              download
-              className="inline-flex items-center gap-2 px-4 py-2 glass rounded-lg text-foreground/70 text-sm font-medium hover:text-foreground hover:bg-foreground/[0.08] transition-colors"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              2-page résumé
-            </a>
+          <div className="flex gap-3 pt-2 flex-wrap">
+            {downloads.map((d) => (
+              <a
+                key={d.href}
+                href={d.href}
+                download={d.fileName}
+                className={
+                  d.primary
+                    ? 'inline-flex items-center gap-3 px-4 py-2 rounded-lg bg-accent text-accent-foreground hover:bg-accent/90 transition-colors'
+                    : 'inline-flex items-center gap-3 px-4 py-2 glass rounded-lg text-foreground/70 hover:text-foreground hover:bg-foreground/[0.08] transition-colors'
+                }
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span className="flex flex-col text-left leading-tight">
+                  <span className="text-sm font-semibold">{d.label}</span>
+                  <span className="text-xs opacity-70">{d.detail}</span>
+                </span>
+              </a>
+            ))}
           </div>
         </div>
 

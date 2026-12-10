@@ -35,6 +35,7 @@ latex/**/*.xmpi
 latex/CV/compact_*.tex
 latex/CV/cover_letter_*.tex
 !latex/CV/compact_template.tex
+!latex/CV/compact_short.tex
 !latex/CV/cover_letter_template.tex
 
 # LaTeX — loose images; the ones the .tex files use are already tracked.
